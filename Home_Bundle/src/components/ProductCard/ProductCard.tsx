@@ -3,9 +3,11 @@ import { useDispatch, useSelector } from 'react-redux';
 import { toggleProduct } from '../../store/slices/bundleSlice';
 import type { AppDispatch, RootState } from '../../store/store';
 import type { Product } from '../../types';
+import { getItemQuantityForVariant, getItemTotalQuantity } from '../../store/slices/bundleSlice';
 import { DiscountBadge } from './DiscountBadge';
 import { VariantSelector } from './VariantSelector';
 import { QuantityStepper } from './QuantityStepper';
+import { resolveProductImage } from '../../utils/productImage';
 
 interface ProductCardProps {
   product: Product;
@@ -14,15 +16,11 @@ interface ProductCardProps {
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const dispatch   = useDispatch<AppDispatch>();
   const cartItem   = useSelector((s: RootState) => s.bundle.items[product.id]);
-  const qty        = cartItem?.qty ?? 0;
   const variantIdx = cartItem?.selectedVariant ?? 0;
-  const isSelected = qty > 0;
+  const qty        = getItemQuantityForVariant(cartItem, variantIdx);
+  const isSelected = getItemTotalQuantity(cartItem) > 0;
 
-  /* Resolve display image (variant-aware) */
-  const displayImg =
-    product.variants && product.variants.length > 0
-      ? product.variants[variantIdx]?.img ?? product.img
-      : product.img;
+  const { src: displayImg, title: imageTitle } = resolveProductImage(product, variantIdx);
 
   const handleCardClick = () => {
     if (!isSelected) dispatch(toggleProduct(product.id));
@@ -36,8 +34,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       onClick={handleCardClick}
       onKeyDown={(e) => e.key === 'Enter' && handleCardClick()}
       className={`
-        relative flex xl:flex-col items-center justify-center flex-1 min-w-0
-        bg-white rounded-[10px] p-[15px_11px] gap-[19px]
+        relative flex flex-col sm:flex-row xl:flex-col items-start sm:items-center justify-start sm:justify-center flex-1 min-w-0
+        bg-white rounded-[10px] p-4 sm:p-[15px_11px] gap-4 sm:gap-[19px]
         border-2 transition-all duration-200 cursor-pointer select-none
         ${isSelected
           ? 'border-wyze-purple-70 shadow-[0_4px_20px_rgba(78,47,210,0.12)]'
@@ -48,18 +46,19 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       {product.savePct && <DiscountBadge pct={product.savePct} />}
 
       {/* Product image */}
-      <div className="w-full h-[100px] sm:w-[80px] flex  items-center justify-center overflow-hidden rounded-[5px] flex-shrink-0">
+      <div className="w-full h-[100px] lg:w-[200px] sm:w-[80px] sm:h-[80px] flex items-center justify-center overflow-hidden rounded-[5px] flex-shrink-0">
         {displayImg && (
           <img
             src={displayImg}
-            alt={product.name}
+            alt={imageTitle}
+            title={imageTitle}
             className="max-w-full max-h-full object-contain"
           />
         )}
       </div>
 
       {/* Card body */}
-      <div className="flex flex-col gap-[10px]  sm:items-center w-full">
+      <div className="flex flex-col gap-[10px] w-full sm:items-center">
 
         {/* Info: name + desc + variants */}
         <div className="flex flex-col  gap-[8px] w-full">
@@ -87,10 +86,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         </div>
 
         {/* Footer: stepper + price */}
-        <div className="flex flex-row items-end sm:items-center w-full gap-[10px]">
-          <QuantityStepper productId={product.id} value={qty} />
+        <div className="flex flex-col sm:flex-row items-start sm:items-center w-full gap-[10px]">
+          <QuantityStepper productId={product.id} value={qty} variantIndex={variantIdx} />
 
-          <div className="flex flex-row items-center   justify-end gap-[4px] flex-1 h-7">
+          <div className="flex flex-row items-center justify-start sm:justify-end gap-[4px] flex-1 h-7 w-full sm:w-auto">
             {product.salePrice !== undefined && product.salePrice !== product.originalPrice ? (
               <>
                 <span className="text-[15px] font-normal text-sale-red line-through tracking-[0.3px]">

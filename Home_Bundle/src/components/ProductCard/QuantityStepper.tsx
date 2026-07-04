@@ -7,6 +7,7 @@ import type { AppDispatch } from '../../store/store';
 interface QuantityStepperProps {
   productId: string;
   value: number;
+  variantIndex?: number;
   /** compact = smaller buttons for sidebar */
   compact?: boolean;
 }
@@ -14,6 +15,7 @@ interface QuantityStepperProps {
 export const QuantityStepper: React.FC<QuantityStepperProps> = ({
   productId,
   value,
+  variantIndex = 0,
   compact = false,
 }) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -22,12 +24,12 @@ export const QuantityStepper: React.FC<QuantityStepperProps> = ({
 
   const decrement = (e: React.MouseEvent) => {
     e.stopPropagation();
-    dispatch(setQty({ productId, qty: Math.max(0, value - 1) }));
+    dispatch(setQty({ productId, qty: Math.max(0, value - 1), variantIndex }));
   };
 
   const increment = (e: React.MouseEvent) => {
     e.stopPropagation();
-    dispatch(setQty({ productId, qty: value + 1 }));
+    dispatch(setQty({ productId, qty: value + 1, variantIndex }));
   };
 
   return (

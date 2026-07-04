@@ -1,6 +1,7 @@
 import { useSelector } from 'react-redux';
 import type { RootState } from '../store/store';
 import productsData from '../data/products.json';
+import { getItemTotalQuantity } from '../store/slices/bundleSlice';
 import type { Product } from '../types';
 
 /* Flatten every product into a lookup map once */
@@ -24,7 +25,7 @@ export function useBundleSelection() {
 
   /* ── count of distinct selected products (qty > 0) ── */
   const selectedCameraCount = Object.values(items).filter(
-    (it) => ALL_PRODUCTS[it.productId]?.category === 'camera' && it.qty > 0
+    (it) => ALL_PRODUCTS[it.productId]?.category === 'camera' && getItemTotalQuantity(it) > 0
   ).length;
 
   /* ── camera subtotals ── */
@@ -32,8 +33,9 @@ export function useBundleSelection() {
     (acc, it) => {
       const p = ALL_PRODUCTS[it.productId];
       if (!p || p.category !== 'camera') return acc;
-      acc.orig += p.originalPrice * it.qty;
-      acc.sale += (p.salePrice ?? p.originalPrice) * it.qty;
+      const qty = getItemTotalQuantity(it);
+      acc.orig += p.originalPrice * qty;
+      acc.sale += (p.salePrice ?? p.originalPrice) * qty;
       return acc;
     },
     { orig: 0, sale: 0 }
@@ -44,9 +46,10 @@ export function useBundleSelection() {
     (acc, it) => {
       const p = ALL_PRODUCTS[it.productId];
       if (!p || p.category !== 'sensor') return acc;
+      const qty = getItemTotalQuantity(it);
       const effectivePrice = p.free ? 0 : (p.salePrice ?? p.originalPrice);
-      acc.orig += p.originalPrice * it.qty;
-      acc.sale += effectivePrice * it.qty;
+      acc.orig += p.originalPrice * qty;
+      acc.sale += effectivePrice * qty;
       return acc;
     },
     { orig: 0, sale: 0 }
@@ -57,8 +60,9 @@ export function useBundleSelection() {
     (acc, it) => {
       const p = ALL_PRODUCTS[it.productId];
       if (!p || p.category !== 'protection') return acc;
-      acc.orig += p.originalPrice * it.qty;
-      acc.sale += (p.salePrice ?? p.originalPrice) * it.qty;
+      const qty = getItemTotalQuantity(it);
+      acc.orig += p.originalPrice * qty;
+      acc.sale += (p.salePrice ?? p.originalPrice) * qty;
       return acc;
     },
     { orig: 0, sale: 0 }

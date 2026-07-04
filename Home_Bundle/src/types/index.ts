@@ -30,9 +30,12 @@ export interface Product {
 /** One entry in the cart / bundle */
 export interface CartItem {
   productId: string;
-  qty: number;
   /** Index into product.variants[] — 0 when no variants */
   selectedVariant: number;
+  /** Quantity per variant index. Missing entries are treated as 0. */
+  variantQuantities?: Record<number, number>;
+  /** Legacy fallback for older persisted state */
+  qty?: number;
 }
 
 /** Which accordion step is active */

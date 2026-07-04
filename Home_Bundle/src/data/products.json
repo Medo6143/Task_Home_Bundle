@@ -106,7 +106,7 @@
       "category": "sensor",
       "name": "Wyze Sense Motion Sensor",
       "description": "Detect motion in any room with a 110° field of view, up to 26 ft.",
-      "img": "/budget.png",
+      "img": "https://www.wyze.com/cdn/shop/products/wyze-sense-motion-sensor-wyze-labs-inc-814192.png?v=1762439811",
       "originalPrice": 29.99,
       "salePrice": 29.99
     },
@@ -115,7 +115,7 @@
       "category": "sensor",
       "name": "Wyze Sense Hub",
       "description": "Required — the hub connects all your Wyze sensors to the Wyze app.",
-      "img": "/budget.png",
+      "img": "https://www.wyze.com/cdn/shop/products/wyze-sense-hub-wyze-labs-inc-960449.png?v=1762439812",
       "originalPrice": 29.92,
       "salePrice": 0,
       "required": true,
@@ -126,7 +126,7 @@
       "category": "sensor",
       "name": "Wyze Sense Contact Sensor",
       "description": "Know instantly when a door or window is opened or closed.",
-      "img": "/budget.png",
+      "img": "https://www.wyze.com/cdn/shop/files/wyze-sense-entry-sensor-wyze-labs-inc-184639.png?v=1762439804",
       "originalPrice": 19.99,
       "salePrice": 14.99,
       "savePct": 25
@@ -136,7 +136,7 @@
       "category": "sensor",
       "name": "Wyze Climate Sensor",
       "description": "Monitor temperature and humidity in any room of your home.",
-      "img": "/budget.png",
+      "img": "https://www.wyze.com/cdn/shop/files/wyze-sense-climate-sensor-wyze-labs-inc-625583.png?v=1762439822",
       "originalPrice": 17.99,
       "salePrice": 13.49,
       "savePct": 25
@@ -148,7 +148,7 @@
       "category": "protection",
       "name": "Wyze MicroSD Card (256GB)",
       "description": "Store continuous footage locally on your camera with a 256GB microSD card.",
-      "img": "/budget.png",
+      "img": "https://www.wyze.com/cdn/shop/products/wyze-microsd-card-wyze-labs-inc-814588.png?v=1762439817",
       "originalPrice": 20.98,
       "salePrice": 20.98
     },
@@ -157,7 +157,7 @@
       "category": "protection",
       "name": "Wyze Keypad",
       "description": "Arm or disarm your Wyze home monitoring system with a PIN code.",
-      "img": "/budget.png",
+      "img": "https://ca.wyze.com/cdn/shop/files/keypad-1.png?v=1710461029",
       "originalPrice": 29.99,
       "salePrice": 22.49,
       "savePct": 25
@@ -166,18 +166,19 @@
       "id": "siren",
       "category": "protection",
       "name": "Wyze Siren",
-      "description": "Trigger a 95 dB siren to scare off intruders when monitoring is triggered.",
-      "img": "/budget.png",
+      "description": "Trigger an 88 dB siren to scare off intruders when monitoring is triggered.",
+      "img": "https://www.wyze.com/cdn/shop/products/wyze-sense-hub-wyze-labs-inc-960449.png?v=1762439812",
       "originalPrice": 24.99,
       "salePrice": 18.74,
-      "savePct": 25
+      "savePct": 25,
+      "note": "Wyze doesn't sell a standalone siren — the siren is built into the Sense Hub. Image above is the Hub as a placeholder; consider renaming this item or removing it."
     },
     {
       "id": "lamp-socket",
       "category": "protection",
-      "name": "Wyze Lamp Socket",
+      "name": "Wyze Lamp Socket v2",
       "description": "Mount your Wyze Cam Outdoor in any light socket for easy setup.",
-      "img": "/budget.png",
+      "img": "https://www.wyze.com/cdn/shop/files/wyze-lamp-socket-v2-wyze-labs-inc-2469837.png?v=1753277754",
       "originalPrice": 29.99,
       "salePrice": 22.49,
       "savePct": 25

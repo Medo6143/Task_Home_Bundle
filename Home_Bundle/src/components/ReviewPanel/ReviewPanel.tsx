@@ -4,6 +4,8 @@ import { ReviewCategory } from './ReviewCategory';
 import { ReviewLineItem } from './ReviewLineItem';
 import { OrderSummary } from './OrderSummary';
 import { FiCheck, FiSmartphone, FiTruck } from 'react-icons/fi';
+import { getItemQuantityForVariant, getItemTotalQuantity } from '../../store/slices/bundleSlice';
+import { resolveProductImage } from '../../utils/productImage';
 
 export const ReviewPanel: React.FC = () => {
   const {
@@ -24,7 +26,7 @@ export const ReviewPanel: React.FC = () => {
 
   Object.values(items).forEach((item) => {
     const prod = allProducts[item.productId];
-    if (!prod || item.qty <= 0) return;
+    if (!prod || getItemTotalQuantity(item) <= 0) return;
     if (prod.category === 'camera') cameras.push(item);
     else if (prod.category === 'sensor') sensors.push(item);
     else if (prod.category === 'protection') protection.push(item);
@@ -48,24 +50,36 @@ export const ReviewPanel: React.FC = () => {
       {/* Cameras Section */}
       {cameras.length > 0 && (
         <ReviewCategory label="Cameras">
-          {cameras.map((item) => {
+          {cameras.flatMap((item) => {
             const p = allProducts[item.productId];
-            const variantImg =
-              p.variants && p.variants.length > 0
-                ? p.variants[item.selectedVariant]?.img ?? p.img
-                : p.img;
+            const variantEntries = p.variants && p.variants.length > 0
+              ? p.variants.map((variant, index) => ({
+                  index,
+                  label: variant.label,
+                  qty: getItemQuantityForVariant(item, index),
+                }))
+              : [{ index: item.selectedVariant ?? 0, label: '', qty: getItemTotalQuantity(item) }];
 
-            return (
-              <ReviewLineItem
-                key={item.productId}
-                productId={item.productId}
-                name={p.name}
-                img={variantImg}
-                qty={item.qty}
-                originalPrice={p.originalPrice}
-                salePrice={p.salePrice}
-              />
-            );
+            return variantEntries
+              .filter((entry) => entry.qty > 0)
+              .map((entry) => {
+                const { src: variantImg, title: imageTitle } = resolveProductImage(p, entry.index);
+                const lineName = entry.label ? `${p.name} · ${entry.label}` : p.name;
+
+                return (
+                  <ReviewLineItem
+                    key={`${item.productId}-${entry.index}`}
+                    productId={item.productId}
+                    name={lineName}
+                    img={variantImg}
+                    title={imageTitle}
+                    qty={entry.qty}
+                    originalPrice={p.originalPrice}
+                    salePrice={p.salePrice}
+                    variantIndex={entry.index}
+                  />
+                );
+              });
           })}
         </ReviewCategory>
       )}
@@ -73,21 +87,26 @@ export const ReviewPanel: React.FC = () => {
       {/* Sensors Section */}
       {sensors.length > 0 && (
         <ReviewCategory label="Sensors">
-          {sensors.map((item) => {
+          {sensors.flatMap((item) => {
             const p = allProducts[item.productId];
-            return (
+            const totalQty = getItemTotalQuantity(item);
+            if (totalQty <= 0) return [];
+
+            const { src: productImage, title: imageTitle } = resolveProductImage(p);
+            return [
               <ReviewLineItem
                 key={item.productId}
                 productId={item.productId}
                 name={p.name}
-                img={p.img}
-                qty={item.qty}
+                img={productImage}
+                title={imageTitle}
+                qty={totalQty}
                 originalPrice={p.originalPrice}
                 salePrice={p.salePrice}
                 free={p.free}
                 customIcon={<FiSmartphone size={20} className="text-gray-600" />}
-              />
-            );
+              />,
+            ];
           })}
         </ReviewCategory>
       )}
@@ -95,19 +114,24 @@ export const ReviewPanel: React.FC = () => {
       {/* Accessories Section */}
       {protection.length > 0 && (
         <ReviewCategory label="Accessories">
-          {protection.map((item) => {
+          {protection.flatMap((item) => {
             const p = allProducts[item.productId];
-            return (
+            const totalQty = getItemTotalQuantity(item);
+            if (totalQty <= 0) return [];
+
+            const { src: productImage, title: imageTitle } = resolveProductImage(p);
+            return [
               <ReviewLineItem
                 key={item.productId}
                 productId={item.productId}
                 name={p.name}
-                img={p.img}
-                qty={item.qty}
+                img={productImage}
+                title={imageTitle}
+                qty={totalQty}
                 originalPrice={p.originalPrice}
                 salePrice={p.salePrice}
-              />
-            );
+              />,
+            ];
           })}
         </ReviewCategory>
       )}

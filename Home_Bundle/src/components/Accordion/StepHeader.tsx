@@ -33,15 +33,17 @@ export const StepHeader: React.FC<StepHeaderProps> = ({
         tabIndex={0}
         onClick={onClick}
         onKeyDown={(e) => e.key === 'Enter' && onClick()}
-        className="flex flex-row items-center p-[20px_15px] gap-2 border-t-[0.5px] border-b-[0.5px] border-border-dark cursor-pointer bg-white hover:bg-gray-50 transition-colors select-none mt-[5px]"
+        className={`flex flex-row items-center p-[20px_15px] gap-2 border-t-[0.5px] border-b-[0.5px] border-border-dark cursor-pointer transition-colors select-none mt-[5px] ${
+          isOpen ? 'bg-white border-wyze-purple-30 shadow-sm' : 'bg-transparent hover:bg-[#f8f9fc]'
+        }`}
       >
         <div className="flex-shrink-0 text-gray-600">
           {icon}
         </div>
-        <span className="flex-grow text-[28px] font-bold text-obsidian leading-none">
+        <span className="flex-grow text-[22px] sm:text-[24px] md:text-[28px] font-bold text-obsidian leading-tight">
           {title}
         </span>
-        <div className="flex items-center gap-1 text-wyze-purple text-[14px] font-medium whitespace-nowrap">
+        <div className="ml-auto flex items-center gap-1 text-wyze-purple text-[12px] sm:text-[14px] font-medium whitespace-nowrap">
           {selectedCount > 0 && <span>{selectedCount} selected</span>}
           <div
             className={`w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-b-[7px] border-b-wyze-purple transition-transform duration-250 ${

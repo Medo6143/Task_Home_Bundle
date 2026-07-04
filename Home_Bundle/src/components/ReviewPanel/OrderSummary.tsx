@@ -1,4 +1,6 @@
 import React from 'react';
+import { persistBundleState } from '../../store/slices/bundleSlice';
+import { store } from '../../store/store';
 import { Button } from '../shared/Button';
 
 interface OrderSummaryProps {
@@ -16,13 +18,18 @@ export const OrderSummary: React.FC<OrderSummaryProps> = ({
   onCheckout,
   onSaveLater,
 }) => {
+  const handleSaveLater = () => {
+    persistBundleState(store.getState().bundle);
+    onSaveLater?.();
+  };
+
   return (
     <div className="flex flex-col gap-4">
       {/* Guarantee Section */}
-      <div className="flex items-center gap-3 bg-white rounded-[8px] p-3 border border-dark/5">
-        <img src="/budget.png" alt="Guarantee" className='w-[131px]' />
+      <div className="flex flex-col sm:flex-row items-start gap-3 bg-white rounded-[8px] p-3 border border-dark/5">
+        <img src="/budget.png" alt="Guarantee" className="w-[131px] self-center sm:self-auto" />
         <div className="flex-grow">
-          <div className="text-[20px] font-bold text-dark mb-1">
+          <div className="text-[18px] sm:text-[20px] font-bold text-dark mb-1">
             30-day hassle-free returns
           </div>
           <div className="text-[12px] text-dark/40 ">
@@ -36,7 +43,7 @@ export const OrderSummary: React.FC<OrderSummaryProps> = ({
         <span className="inline-flex self-start bg-wyze-purple text-white text-[11px] font-semibold px-2 py-[3px] rounded-[4px] leading-none">
           as low as $19.19/mo
         </span>
-        <div className="flex items-baseline justify-end gap-2">
+        <div className="flex flex-wrap items-baseline justify-end gap-2">
           <span className="text-[15px] text-gray-600 line-through">
             ${grandOrigPrice.toFixed(2)}
           </span>
@@ -61,7 +68,7 @@ export const OrderSummary: React.FC<OrderSummaryProps> = ({
 
       {/* Save Later */}
       <button
-        onClick={onSaveLater}
+        onClick={handleSaveLater}
         className="text-center text-[12px] text-gray-600 underline hover:text-dark transition-colors mt-[-6px]"
       >
         Save my system for later

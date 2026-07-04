@@ -1,40 +1,36 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..900;1,14..32,300..900&display=swap');
+@import "tailwindcss";
 
-/* ── Reset ── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+@theme {
+  /* ── Wyze brand colours ── */
+  --color-wyze-purple:     #4E2FD2;
+  --color-wyze-purple-70:  rgba(78, 47, 210, 0.70);
+  --color-wyze-purple-30:  rgba(78, 47, 210, 0.30);
+  --color-obsidian:        #0B0D10;
+  --color-dark:            #1F1F1F;
+  --color-mid:             #484848;
+  --color-gray-700:        #525963;
+  --color-gray-600:        #6F7882;
+  --color-gray-400:        #CED6DE;
+  --color-gray-300:        #E6EBF0;
+  --color-gray-200:        #F0F4F7;
+  --color-teal:            #0AA288;
+  --color-teal-bg:         rgba(29, 240, 187, 0.04);
+  --color-blue-bg:         #EDF4FF;
+  --color-sale-red:        #D8392B;
+  --color-price-gray:      #575757;
+  --color-border-dark:     #1F1F1F;
 
-:root {
-  --wyze-purple:   #4E2FD2;
-  --wyze-purple-70: rgba(78,47,210,0.7);
-  --obsidian:      #0B0D10;
-  --dark:          #1F1F1F;
-  --mid:           #484848;
-  --gray-700:      #525963;
-  --gray-600:      #6F7882;
-  --gray-400:      #CED6DE;
-  --gray-300:      #E6EBF0;
-  --gray-200:      #F0F4F7;
-  --red:           #D8392B;
-  --price-gray:    #575757;
-  --teal:          #0AA288;
-  --teal-bg:       rgba(29,240,187,0.04);
-  --blue-bg:       #EDF4FF;
-  --border-dark:   #1F1F1F;
+  /* ── Typography ── */
+  --font-sans: 'Inter', system-ui, sans-serif;
 
-  font-family: 'Inter', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  color: var(--dark);
-  background: #fff;
+  /* ── Radius ── */
+  --radius-card: 10px;
+  --radius-badge: 10px;
 }
 
-body { margin: 0; background: #fff; }
-
-#root {
-  width: 100%;
-  min-height: 100vh;
-  text-align: left;
-}
-
-button { cursor: pointer; font-family: inherit; border: none; background: none; }
-a { text-decoration: none; color: var(--wyze-purple); }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #fff; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+#root { width: 100%; min-height: 100vh; text-align: left; }
+button { cursor: pointer; font-family: inherit; }
 img { display: block; }

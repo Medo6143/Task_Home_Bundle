@@ -1,0 +1,186 @@
+{
+  "cameras": [
+    {
+      "id": "cam-v4",
+      "category": "camera",
+      "name": "Wyze Cam v4",
+      "description": "The clearest Wyze Cam ever made.",
+      "img": "/camera-1-white-v4.png",
+      "savePct": 22,
+      "originalPrice": 35.98,
+      "salePrice": 27.98,
+      "variants": [
+        { "label": "White", "img": "/camera-1-white-v4.png" },
+        { "label": "Grey",  "img": "/camera-1-gray-v4.png"  },
+        { "label": "Black", "img": "/camera-1-black-v4.png" }
+      ]
+    },
+    {
+      "id": "cam-pan-v3",
+      "category": "camera",
+      "name": "Wyze Cam Pan v3",
+      "description": "360° pan and 180° tilt security camera.",
+      "img": "/camera-2-v3.png",
+      "savePct": 12,
+      "originalPrice": 39.98,
+      "salePrice": 34.98,
+      "variants": [
+        { "label": "White", "img": "/camera-2-white-v3.png" },
+        { "label": "Black", "img": "/camera-2-black-v3.png" }
+      ]
+    },
+    {
+      "id": "cam-floodlight-v2",
+      "category": "camera",
+      "name": "Wyze Cam Floodlight v2",
+      "description": "2K floodlight camera with a 160° wide-angle view for your garage.",
+      "img": "/camera-3-v2-white.png",
+      "savePct": 22,
+      "originalPrice": 89.98,
+      "salePrice": 69.98,
+      "variants": [
+        { "label": "White", "img": "/camera-3-v2-white.png" },
+        { "label": "Black", "img": "/cam-3-v2-black-color.png" }
+      ]
+    },
+    {
+      "id": "duo-doorbell",
+      "category": "camera",
+      "name": "Wyze Duo Cam Doorbell",
+      "description": "Two cameras. Two views. Double the porch protection.",
+      "img": "/Wyze-Duo-Cam-Doorbell.png",
+      "originalPrice": 69.98
+    },
+    {
+      "id": "battery-cam-pro",
+      "category": "camera",
+      "name": "Wyze Battery Cam Pro",
+      "description": "Protect anywhere. See everything in 2.5K HDR. No power outlet or electrician needed.",
+      "img": "/Wyze-Battery-Cam-Pro-white.png",
+      "originalPrice": 89.98,
+      "variants": [
+        { "label": "White", "img": "/Wyze-Battery-Cam-Pro-white.png" },
+        { "label": "Black", "img": "/Wyze-Battery-Cam-Pro-black.png" }
+      ]
+    }
+  ],
+  "plans": [
+    {
+      "id": "cam-unlimited",
+      "category": "plan",
+      "name": "Cam Unlimited",
+      "description": "Unlimited cameras, 14-day cloud storage, and person detection for all cameras.",
+      "img": "/budget.png",
+      "originalPrice": 12.99,
+      "salePrice": 9.99,
+      "savePct": 23,
+      "monthlyPrice": 9.99,
+      "tag": "Most Popular"
+    },
+    {
+      "id": "cam-plus",
+      "category": "plan",
+      "name": "Cam Plus",
+      "description": "AI-powered smart detections for one camera — person, pet, vehicle, and package.",
+      "img": "/budget.png",
+      "originalPrice": 3.99,
+      "salePrice": 1.99,
+      "savePct": 50,
+      "monthlyPrice": 1.99,
+      "tag": null
+    },
+    {
+      "id": "no-plan",
+      "category": "plan",
+      "name": "No Plan",
+      "description": "Basic 12-second event recordings with no subscription required.",
+      "img": null,
+      "originalPrice": 0,
+      "monthlyPrice": 0,
+      "tag": null
+    }
+  ],
+  "sensors": [
+    {
+      "id": "motion-sensor",
+      "category": "sensor",
+      "name": "Wyze Sense Motion Sensor",
+      "description": "Detect motion in any room with a 110° field of view, up to 26 ft.",
+      "img": "/budget.png",
+      "originalPrice": 29.99,
+      "salePrice": 29.99
+    },
+    {
+      "id": "sense-hub",
+      "category": "sensor",
+      "name": "Wyze Sense Hub",
+      "description": "Required — the hub connects all your Wyze sensors to the Wyze app.",
+      "img": "/budget.png",
+      "originalPrice": 29.92,
+      "salePrice": 0,
+      "required": true,
+      "free": true
+    },
+    {
+      "id": "contact-sensor",
+      "category": "sensor",
+      "name": "Wyze Sense Contact Sensor",
+      "description": "Know instantly when a door or window is opened or closed.",
+      "img": "/budget.png",
+      "originalPrice": 19.99,
+      "salePrice": 14.99,
+      "savePct": 25
+    },
+    {
+      "id": "climate-sensor",
+      "category": "sensor",
+      "name": "Wyze Climate Sensor",
+      "description": "Monitor temperature and humidity in any room of your home.",
+      "img": "/budget.png",
+      "originalPrice": 17.99,
+      "salePrice": 13.49,
+      "savePct": 25
+    }
+  ],
+  "protection": [
+    {
+      "id": "microsd-256",
+      "category": "protection",
+      "name": "Wyze MicroSD Card (256GB)",
+      "description": "Store continuous footage locally on your camera with a 256GB microSD card.",
+      "img": "/budget.png",
+      "originalPrice": 20.98,
+      "salePrice": 20.98
+    },
+    {
+      "id": "keypad",
+      "category": "protection",
+      "name": "Wyze Keypad",
+      "description": "Arm or disarm your Wyze home monitoring system with a PIN code.",
+      "img": "/budget.png",
+      "originalPrice": 29.99,
+      "salePrice": 22.49,
+      "savePct": 25
+    },
+    {
+      "id": "siren",
+      "category": "protection",
+      "name": "Wyze Siren",
+      "description": "Trigger a 95 dB siren to scare off intruders when monitoring is triggered.",
+      "img": "/budget.png",
+      "originalPrice": 24.99,
+      "salePrice": 18.74,
+      "savePct": 25
+    },
+    {
+      "id": "lamp-socket",
+      "category": "protection",
+      "name": "Wyze Lamp Socket",
+      "description": "Mount your Wyze Cam Outdoor in any light socket for easy setup.",
+      "img": "/budget.png",
+      "originalPrice": 29.99,
+      "salePrice": 22.49,
+      "savePct": 25
+    }
+  ]
+}
